@@ -139,19 +139,52 @@ VIDEOS.forEach((id,n)=>{
 });
 const final=nueva('<div class="final-sello">✦ UN ÚLTIMO DESEO ✦</div><h2 class="final-titulo">Antes de que llegue el 2027, dime algo…</h2><p class="final-intro">Si pudiéramos escaparnos juntos a uno de estos lugares, lejos de todo y bajo la Luna, ¿cuál elegirías?</p><p class="final-pregunta">Y si estuviéramos allí, ¿qué te gustaría que te dijera justo antes de recibir el año nuevo?</p><div class="final-cierre">Me gustaría saber qué imaginaste. Cuando termines de ver mi regalo, escríbeme y cuéntame tu respuesta. ❤️</div><textarea id="resp" aria-label="Escribe tu respuesta" placeholder="Yo elegiría… y me gustaría que…"></textarea><button id="enviar" class="final-boton">Enviar mi respuesta por Instagram <span>→</span></button><p id="estado-envio" class="estado-envio" aria-live="polite"></p><small class="final-firma">Feliz Año Nuevo, Linda. Que el 2027 nos regale momentos bonitos. ✨</small>');
 final.classList.add('final');
-$('enviar').onclick=()=>{
+$('enviar').onclick=async()=>{
  const respuesta=$('resp').value.trim();
  if(!respuesta){$('estado-envio').textContent='Primero escribe tu respuesta ❤️';return}
- const mensaje='Respuesta a la página ❤️\\n\\n'+respuesta;
- window.open('https://ig.me/m/avith0217','_blank');
- const copiar=texto=>{
-  const t=document.createElement('textarea');t.value=texto;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();
-  let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();return ok;
- };
- if(navigator.clipboard&&navigator.clipboard.writeText){
-  navigator.clipboard.writeText(mensaje).then(()=>$('estado-envio').textContent='Tu respuesta está copiada. Pégala en el chat de Instagram y pulsa enviar. ❤️').catch(()=>{$('estado-envio').textContent=copiar(mensaje)?'Tu respuesta está copiada. Pégala en el chat de Instagram y pulsa enviar. ❤️':'No se pudo copiar automáticamente. Mantén pulsado el mensaje para copiarlo: '+mensaje});
+ const mensaje='Respuesta a la página ❤️\n\n'+respuesta;
+ const abrirChat=()=>window.open('https://ig.me/m/avith0217','_blank');
+ let copiado=false;
+ try{
+  if(navigator.clipboard&&window.isSecureContext){
+   await navigator.clipboard.writeText(mensaje);
+   copiado=true;
+  }
+ }catch(e){}
+ if(!copiado){
+  const t=document.createElement('textarea');
+  t.value=mensaje;
+  t.setAttribute('readonly','');
+  t.style.position='fixed';
+  t.style.left='0';
+  t.style.top='0';
+  t.style.width='1px';
+  t.style.height='1px';
+  t.style.opacity='0.01';
+  document.body.appendChild(t);
+  t.focus();
+  t.select();
+  t.setSelectionRange(0,t.value.length);
+  try{copiado=document.execCommand('copy')}catch(e){}
+  t.remove();
+ }
+ if(copiado){
+  $('estado-envio').textContent='¡Respuesta copiada! ❤️ Al abrir tu chat de Instagram, mantén pulsado el cuadro de mensaje, toca Pegar y luego Enviar.';
+  abrirChat();
  }else{
-  $('estado-envio').textContent=copiar(mensaje)?'Tu respuesta está copiada. Pégala en el chat de Instagram y pulsa enviar. ❤️':'Copia este mensaje y envíalo por Instagram: '+mensaje;
+  $('estado-envio').textContent='Tu celular no permitió copiar automáticamente. Copia el texto de este recuadro y pégalo en el chat de Instagram.';
+  const manual=document.createElement('textarea');
+  manual.id='copia-manual';
+  manual.value=mensaje;
+  manual.readOnly=true;
+  manual.rows=4;
+  manual.style.cssText='width:min(100%,440px);min-height:100px;padding:12px;border:1px solid #f6b5d088;border-radius:10px;background:#09070ce8;color:#fff;font:inherit;margin-top:8px';
+  const anterior=$('copia-manual');
+  if(anterior)anterior.remove();
+  $('estado-envio').after(manual);
+  manual.focus();
+  manual.select();
+  abrirChat();
  }
 };
 let v=0;
