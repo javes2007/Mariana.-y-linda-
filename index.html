@@ -142,7 +142,7 @@ final.classList.add('final');
 $('enviar').onclick=()=>{
  const respuesta=$('resp').value.trim();
  if(!respuesta){$('estado-envio').textContent='Primero escribe tu respuesta ❤️';return}
- const mensaje='Linda respondió a tu página ❤️\\n\\nSu respuesta: '+respuesta;
+ const mensaje='Respuesta a la página ❤️\\n\\n'+respuesta;
  window.open('https://ig.me/m/avith0217','_blank');
  const copiar=texto=>{
   const t=document.createElement('textarea');t.value=texto;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();
