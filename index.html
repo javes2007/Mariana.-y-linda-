@@ -237,9 +237,9 @@ function fondo(){
   m.opacity=NOCHES.has(pos)?1:0;
  }).catch(()=>{m.opacity=0});
 }
-let indiceVisible=0,entradaVisible=performance.now(),bloqueoDeslizamiento=false;
-pista.addEventListener('scroll',()=>{
- if(bloqueoDeslizamiento)return;
+let indiceVisible=0,entradaVisible=performance.now(),bloqueoDeslizamiento=false,temporizadorDeslizamiento;
+function comprobarCambioFoto(){
+ if(bloqueoDeslizamiento||!pista.clientWidth)return;
  const destino=Math.round(pista.scrollLeft/pista.clientWidth);
  if(destino===indiceVisible)return;
  const retrocede=destino<indiceVisible;
@@ -250,12 +250,18 @@ pista.addEventListener('scroll',()=>{
  if(!retrocede&&(transcurrido<3000||!imagenLista)){
   bloqueoDeslizamiento=true;
   pista.scrollTo({left:indiceVisible*pista.clientWidth,behavior:'smooth'});
-  setTimeout(()=>{bloqueoDeslizamiento=false},420);
+  setTimeout(()=>{bloqueoDeslizamiento=false},550);
   return;
  }
  indiceVisible=destino;
  entradaVisible=performance.now();
+}
+pista.addEventListener('scroll',()=>{
+ if(bloqueoDeslizamiento)return;
+ clearTimeout(temporizadorDeslizamiento);
+ temporizadorDeslizamiento=setTimeout(comprobarCambioFoto,180);
 },{passive:true});
+pista.addEventListener('scrollend',comprobarCambioFoto);
 pista.onscroll=fondo;
 const c=$('cielo'),x=c.getContext('2d');
 function medir(){c.width=innerWidth;c.height=innerHeight;actual=-1;fondo()}
