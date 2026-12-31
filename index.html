@@ -24,6 +24,28 @@ section>*{animation:entrar 1s both}
 @keyframes entrar{from{opacity:0;translate:0 14px}}
 h1,h2,.msg{font-family:'Cormorant Garamond',serif;font-weight:500;text-shadow:0 2px 14px #000b}
 h1{font-size:clamp(3rem,14vw,5.5rem);line-height:1.05}
+.portada{position:relative;isolation:isolate;gap:clamp(13px,2.6vh,24px);padding:clamp(90px,13vh,130px) 25px clamp(130px,17vh,165px);background:radial-gradient(ellipse at 50% 43%,#650d2b55 0%,#09070c22 48%,transparent 75%);overflow:hidden}
+.portada:before,.portada:after{content:"";position:absolute;z-index:-1;width:min(76vw,440px);aspect-ratio:1;border:1px solid #f6b5d022;border-radius:50%;pointer-events:none}
+.portada:before{top:50%;left:50%;transform:translate(-50%,-50%)}
+.portada:after{top:50%;left:50%;transform:translate(-50%,-50%) scale(.88);border-color:#c9e3f51c}
+.portada-sello{display:flex;align-items:center;gap:10px;color:var(--rosa);font-size:.64rem;letter-spacing:.22em;font-weight:500}
+.portada-sello span{font-size:.8rem;color:var(--hielo)}
+.portada-linea{width:54px;height:1px;background:linear-gradient(90deg,transparent,var(--rosa),transparent)}
+.portada-intro{max-width:310px;color:#f4dce7;font-size:.94rem;letter-spacing:.045em}
+.portada h1{font-size:clamp(4.6rem,19vw,8.2rem);line-height:.88;letter-spacing:-.045em;color:#fffaff;text-shadow:0 4px 30px #000b,0 0 38px #e52d8333}
+.titulo-punto{color:var(--fucsia)}
+.portada-sub{max-width:390px;color:#f4edf2;font-family:'Cormorant Garamond',serif;font-size:clamp(1.2rem,4.7vw,1.55rem);line-height:1.42;text-shadow:0 2px 12px #000}
+.portada-adorno{display:flex;align-items:center;gap:13px;color:var(--hielo);font-size:1.2rem}
+.portada-adorno span{width:42px;height:1px;background:linear-gradient(90deg,transparent,var(--hielo))}
+.portada-adorno span:last-child{transform:rotate(180deg)}
+.portada-fecha{font-size:.66rem;letter-spacing:.28em;color:#f6b5d0}
+.boton-portada{display:flex;align-items:center;gap:20px;padding:13px 22px;border-color:#f6b5d0a8;background:linear-gradient(110deg,#650d2be8,#09070ce8);letter-spacing:.04em}
+.boton-portada b{font-size:1.25rem;font-weight:300;color:var(--rosa);transition:transform .3s}
+.boton-portada:hover b{transform:translateX(5px)}
+.portada-pie{color:#e9dce4a8;font-size:.75rem;font-style:italic;letter-spacing:.08em}
+@media(max-height:700px){.portada{gap:11px;padding-top:76px;padding-bottom:118px}.portada h1{font-size:clamp(4rem,15vw,6rem)}.portada-sub{font-size:1.12rem}}
+@media(prefers-reduced-motion:no-preference){.portada h1{animation:brilloTitulo 5s ease-in-out infinite alternate}.portada-adorno i{animation:giroNieve 9s linear infinite;font-style:normal}@keyframes brilloTitulo{from{text-shadow:0 4px 30px #000b,0 0 22px #e52d8322}to{text-shadow:0 4px 30px #000b,0 0 42px #e52d8355}}@keyframes giroNieve{to{transform:rotate(180deg)}}}
+
 h2{font-size:2.2rem;line-height:1.2}
 small{letter-spacing:.18em;color:var(--hielo)}
 .msg{font-style:italic;font-size:1.45rem;line-height:1.35;max-width:440px;padding:14px 20px;border-top:1px solid var(--fucsia);border-bottom:1px solid #e52d8344;background:linear-gradient(135deg,#09070cce,#650d2b8c);backdrop-filter:blur(10px);box-shadow:0 12px 34px #0005}
@@ -62,7 +84,17 @@ textarea{width:min(100%,420px);flex:none;height:84px;border-radius:12px;border:1
 <div class="capa"></div><div class="capa"></div><div id="velo"></div>
 <div id="marco"><img id="luna" alt="" hidden></div>
 <canvas id="cielo"></canvas>
-<main id="pista"><section><small>31 DE DICIEMBRE DE 2026</small><h1>Para ti, Linda</h1><p class="msg">Una noche fría, un poco de nieve y algunos recuerdos que guardo con cariño.</p><button id="abrir">Abrir mi regalo</button></section></main>
+<main id="pista"><section class="portada">
+ <div class="portada-sello"><span>✦</span> UNA HISTORIA QUE GUARDO CON CARIÑO <span>✦</span></div>
+ <div class="portada-linea"></div>
+ <p class="portada-intro">Para alguien que hace especiales los momentos sencillos</p>
+ <h1>Linda<span class="titulo-punto">.</span></h1>
+ <p class="portada-sub">Hay recuerdos que se quedan, canciones que nos llevan de vuelta y personas que hacen que hasta unos minutos valgan muchísimo.</p>
+ <div class="portada-adorno"><span></span><i>❄</i><span></span></div>
+ <p class="portada-fecha">31 · DICIEMBRE · 2026</p>
+ <button id="abrir" class="boton-portada"><span>Descubrir nuestros recuerdos</span><b>→</b></button>
+ <p class="portada-pie">Hecho con cariño, para ti.</p>
+</section></main>
 <div id="son"><button id="play">Reproducir</button><input id="vol" type="range" min="0" max="1" step=".05" value=".8" aria-label="Volumen"><span id="estado">En pausa</span></div>
 <audio id="audio" loop preload="auto"></audio>
 <dialog id="visor"><div id="caja"></div><p id="cual"></p><div class="fila"><button id="vant">Anterior</button><button id="cerrar">Cerrar</button><button id="vsig">Siguiente</button><button id="ampliar">Ampliar</button></div></dialog>
