@@ -43,6 +43,22 @@ h1{font-size:clamp(3rem,14vw,5.5rem);line-height:1.05}
 .boton-portada b{font-size:1.25rem;font-weight:300;color:var(--rosa);transition:transform .3s}
 .boton-portada:hover b{transform:translateX(5px)}
 .portada-pie{color:#e9dce4a8;font-size:.75rem;font-style:italic;letter-spacing:.08em}
+
+/* Escena de los ositos: personajes originales sin fondo */
+.ositos-escena{position:absolute;z-index:1;left:50%;bottom:8px;transform:translateX(-50%);width:min(92vw,350px);height:clamp(105px,20vh,145px);pointer-events:none;}
+.osito{position:absolute;bottom:0;width:clamp(82px,23vw,132px);height:100%;object-fit:contain;filter:drop-shadow(0 8px 12px #0008);}
+.osito-azul{left:0;animation:ositoLlega 5.2s cubic-bezier(.2,.7,.25,1) .5s both,ositoCamina .42s ease-in-out .5s 7;}
+.osita-rosa{right:0;transform-origin:50% 85%;animation:ositaEspera 5.2s ease-in-out both,ositaAbraza .9s ease-in-out 5.1s 2 alternate;}
+.ositos-corazon{position:absolute;left:52%;bottom:72%;font-size:18px;color:#ff8dbd;text-shadow:0 0 14px #ff5a9d;opacity:0;animation:corazonOsitos 2.8s ease-in 5.1s infinite;}
+@keyframes ositoLlega{0%{transform:translateX(0) translateY(0)}12%{transform:translateX(3px) translateY(-5px)}24%{transform:translateX(12%) translateY(0)}36%{transform:translateX(24%) translateY(-5px)}48%{transform:translateX(38%) translateY(0)}60%{transform:translateX(52%) translateY(-4px)}72%,100%{transform:translateX(clamp(45px,17vw,105px)) translateY(0) rotate(5deg)}}
+@keyframes ositoCamina{50%{margin-bottom:4px}}
+@keyframes ositaEspera{0%,78%{transform:rotate(0)}86%,100%{transform:rotate(-7deg) scale(1.04)}}
+@keyframes ositaAbraza{to{transform:rotate(-10deg) scale(1.06) translateX(-3px)}}
+@keyframes corazonOsitos{0%{opacity:0;transform:translateY(8px) scale(.7)}25%,70%{opacity:.9}100%{opacity:0;transform:translateY(-35px) scale(1.2)}}
+.portada{padding-bottom:clamp(175px,25vh,225px)}
+@media(max-height:700px){.ositos-escena{height:96px;bottom:3px}.portada{padding-bottom:145px}}
+@media(prefers-reduced-motion:reduce){.osito-azul,.osita-rosa,.ositos-corazon{animation:none!important}.osito-azul{transform:translateX(clamp(45px,17vw,105px)) rotate(5deg)}.osita-rosa{transform:rotate(-7deg)}}
+
 @media(max-height:700px){.portada{gap:11px;padding-top:76px;padding-bottom:118px}.portada h1{font-size:clamp(4rem,15vw,6rem)}.portada-sub{font-size:1.12rem}}
 @media(prefers-reduced-motion:no-preference){.portada h1{animation:brilloTitulo 5s ease-in-out infinite alternate}.portada-adorno i{animation:giroNieve 9s linear infinite;font-style:normal}@keyframes brilloTitulo{from{text-shadow:0 4px 30px #000b,0 0 22px #e52d8322}to{text-shadow:0 4px 30px #000b,0 0 42px #e52d8355}}@keyframes giroNieve{to{transform:rotate(180deg)}}}
 
@@ -92,6 +108,11 @@ textarea{width:min(100%,420px);flex:none;height:84px;border-radius:12px;border:1
  <p class="portada-fecha">31 · DICIEMBRE · 2026</p>
  <button id="abrir" class="boton-portada"><span>Descubrir nuestros recuerdos</span><b>→</b></button>
  <p class="portada-pie">Hecho con cariño, para ti.</p>
+ <div class="ositos-escena" aria-label="El osito azul llega con flores y se acerca a la osita rosa">
+  <img class="osito osito-azul" src="https://cdn.creativeclaw.co/u/86386964/images/493dd7da-2f39-421f-8520-1a689b84bbe7.png" alt="Osito azul con un ramo de flores">
+  <img class="osito osita-rosa" src="https://cdn.creativeclaw.co/u/86386964/images/3e4c95ac-93ce-4071-a9af-c6fa4fd57014.png" alt="Osita rosa">
+  <span class="ositos-corazon" aria-hidden="true">♥</span>
+ </div>
 </section></main>
 
 <audio id="audio" loop preload="auto"></audio>
