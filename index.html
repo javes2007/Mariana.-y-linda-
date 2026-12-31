@@ -56,6 +56,17 @@ h1{font-size:clamp(3rem,14vw,5.5rem);line-height:1.05}
 .msg.familiar{font-size:clamp(.9rem,3.5vw,1.08rem);line-height:1.2;max-height:none;overflow:visible;padding:7px 14px;max-width:460px;}
 @media(max-height:700px){.foto,.foto img{max-height:43dvh}.msg{max-height:19vh;padding:7px 14px}}
 
+/* Cierre de Año Nuevo */
+.final{position:relative;isolation:isolate;gap:clamp(12px,2.2vh,20px);padding:clamp(76px,10vh,105px) 22px 34px;background:radial-gradient(ellipse at 50% 48%,#650d2b9c 0%,#09070c99 58%,#09070cdd 100%);}
+.final-sello{color:var(--rosa);font-size:.68rem;letter-spacing:.24em;font-weight:500}
+.final-titulo{max-width:560px;color:#fffaff;font-size:clamp(2.5rem,10vw,4.3rem);line-height:1.02}
+.final-intro{max-width:470px;color:#fff5fa;font-family:'Cormorant Garamond',serif;font-size:clamp(1.35rem,5vw,1.8rem);line-height:1.28;text-shadow:0 2px 14px #000}
+.final-pregunta{max-width:440px;color:#f6dce8;font-size:1rem;line-height:1.5}
+.final-cierre{max-width:420px;color:#fff;font-size:.94rem;line-height:1.5}
+.final #resp{min-height:82px;max-height:18vh}
+.final-boton{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 19px;border-color:#f6b5d0;background:linear-gradient(110deg,#8b1741f2,#350b22f2);box-shadow:0 8px 28px #0008}
+.final-boton span{color:var(--rosa);font-size:1.2rem}
+.final-firma{max-width:360px;color:#f6b5d0;font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic}
 /* Galería de videos */
 #galeria{justify-content:flex-start;padding:clamp(70px,10vh,100px) 18px 34px;gap:14px}
 #galeria h2{font-size:clamp(2rem,8vw,3rem);color:var(--nieve)}
@@ -125,7 +136,8 @@ VIDEOS.forEach((id,n)=>{
  const thumb=b.querySelector('img,video');if(thumb)thumb.onerror=()=>thumb.remove();
  b.onclick=()=>ver(n);gal.querySelector('.rejilla').appendChild(b);
 });
-nueva('<h2>Para terminar el año</h2><p class="msg">Linda, gracias por cada conversación, cada canción y esos minutos que para mí fueron tanto. Te amo.</p><p>Si pudiera acompañarte unos minutos ahora, ¿de qué te gustaría que habláramos?</p><textarea id="resp" aria-label="Tu respuesta"></textarea><button id="enviar">Responder por WhatsApp</button><small>Javes · Paisajes: Wikimedia Commons</small>');
+const final=nueva('<div class="final-sello">✦ UN ÚLTIMO DESEO ✦</div><h2 class="final-titulo">Antes de que llegue el 2027, dime algo…</h2><p class="final-intro">Si pudiéramos escaparnos juntos a uno de estos lugares, lejos de todo y bajo la Luna, ¿cuál elegirías?</p><p class="final-pregunta">Y si estuviéramos allí, ¿qué te gustaría que te dijera justo antes de recibir el año nuevo?</p><div class="final-cierre">Me gustaría saber qué imaginaste. Cuando termines de ver mi regalo, escríbeme y cuéntame tu respuesta. ❤️</div><textarea id="resp" aria-label="Escribe tu respuesta" placeholder="Yo elegiría… y me gustaría que…"></textarea><button id="enviar" class="final-boton">Contarme tu respuesta por WhatsApp <span>→</span></button><small class="final-firma">Feliz Año Nuevo, Linda. Que el 2027 nos regale momentos bonitos. ✨</small>');
+final.classList.add('final');
 $('enviar').onclick=()=>open('https://wa.me/?text='+encodeURIComponent($('resp').value));
 let v=0;
 function ver(n){
