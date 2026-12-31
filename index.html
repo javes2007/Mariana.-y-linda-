@@ -102,7 +102,7 @@ $('visor').onclose=()=>$('caja').innerHTML='';
 $('ampliar').onclick=()=>$('caja').firstChild?.requestFullscreen?.();
 const audio=$('audio');
 let quiere=false;
-audio.src='public/audio/musica_extraida.mp3';
+audio.src='./musica_extraida.mp3';
 audio.onerror=()=>$('estado').textContent='Falta la canción';
 function sonar(){quiere=true;audio.play().catch(()=>{})}
 audio.onplaying=()=>{$('play').textContent='Pausar';$('estado').textContent='Sonando'};
