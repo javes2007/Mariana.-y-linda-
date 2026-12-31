@@ -57,9 +57,7 @@ button:hover,button:focus-visible{background:linear-gradient(120deg,var(--rojo),
 #swipeHint .flecha{font-size:2rem;line-height:1;animation:deslizar 1.2s ease-in-out infinite}
 @keyframes flotar{50%{transform:translateY(-4px)}}
 @keyframes deslizar{0%,100%{transform:translateX(0)}50%{transform:translateX(-12px)}}
-#son{position:fixed;z-index:4;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:12px}
-#son{bottom:calc(14px + env(safe-area-inset-bottom));font-size:.8rem;color:var(--plata)}
-#son input{width:90px;accent-color:var(--fucsia)}
+
 #galeria{justify-content:flex-start}
 .rejilla{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:120px;grid-auto-flow:dense;gap:8px;width:100%;max-width:640px}
 .mini{position:relative;border-radius:10px;padding:0;overflow:hidden;background:linear-gradient(135deg,var(--borgona),var(--noche));min-height:0}
@@ -95,7 +93,7 @@ textarea{width:min(100%,420px);flex:none;height:84px;border-radius:12px;border:1
  <button id="abrir" class="boton-portada"><span>Descubrir nuestros recuerdos</span><b>→</b></button>
  <p class="portada-pie">Hecho con cariño, para ti.</p>
 </section></main>
-<div id="son"><button id="play">Reproducir</button><input id="vol" type="range" min="0" max="1" step=".05" value=".8" aria-label="Volumen"><span id="estado">En pausa</span></div>
+
 <audio id="audio" loop preload="auto"></audio>
 <dialog id="visor"><div id="caja"></div><p id="cual"></p><div class="fila"><button id="vant">Anterior</button><button id="cerrar">Cerrar</button><button id="vsig">Siguiente</button><button id="ampliar">Ampliar</button></div></dialog>
 <script>
@@ -138,12 +136,9 @@ $('ampliar').onclick=()=>$('caja').firstChild?.requestFullscreen?.();
 const audio=$('audio');
 let quiere=false;
 audio.src='./musica_extraida.mp3';
-audio.onerror=()=>$('estado').textContent='Falta la canción';
+audio.onerror=()=>{};
 function sonar(){quiere=true;audio.play().catch(()=>{})}
-audio.onplaying=()=>{$('play').textContent='Pausar';$('estado').textContent='Sonando'};
-audio.onpause=()=>{$('play').textContent='Reproducir';$('estado').textContent='En pausa'};
-$('play').onclick=()=>{if(audio.paused)sonar();else{quiere=false;audio.pause()}};
-$('vol').oninput=e=>audio.volume=e.target.value;audio.volume=.8;
+audio.volume=.8;
 audio.autoplay=true;
 sonar();
 const desbloquearAudio=()=>{if(audio.paused)sonar()};
