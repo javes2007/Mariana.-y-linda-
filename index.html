@@ -238,16 +238,19 @@ function fondo(){
  }).catch(()=>{m.opacity=0});
 }
 let indiceVisible=0,entradaVisible=performance.now(),bloqueoDeslizamiento=false,temporizadorDeslizamiento;
+const fotosVisitadas=new Set([0]);
+let esperaHasta=0;
 function comprobarCambioFoto(){
  if(bloqueoDeslizamiento||!pista.clientWidth)return;
  const destino=Math.round(pista.scrollLeft/pista.clientWidth);
  if(destino===indiceVisible)return;
  const retrocede=destino<indiceVisible;
+ const yaVisitada=fotosVisitadas.has(destino);
  const transcurrido=performance.now()-entradaVisible;
  const seccionDestino=pista.children[destino];
  const imagenDestino=seccionDestino?.querySelector('.foto img');
  const imagenLista=!imagenDestino||(imagenDestino.complete&&imagenDestino.naturalWidth>0);
- if(!retrocede&&(transcurrido<3000||!imagenLista)){
+ if(!retrocede&&(!yaVisitada&&transcurrido<1000||!imagenLista)){
   bloqueoDeslizamiento=true;
   pista.scrollTo({left:indiceVisible*pista.clientWidth,behavior:'smooth'});
   setTimeout(()=>{bloqueoDeslizamiento=false},550);
@@ -255,6 +258,12 @@ function comprobarCambioFoto(){
  }
  indiceVisible=destino;
  entradaVisible=performance.now();
+ if(!yaVisitada){
+  fotosVisitadas.add(destino);
+  esperaHasta=entradaVisible+1000;
+ }else{
+  esperaHasta=0;
+ }
 }
 pista.addEventListener('scroll',()=>{
  if(bloqueoDeslizamiento)return;
