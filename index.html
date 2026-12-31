@@ -50,7 +50,7 @@ h1{font-size:clamp(3rem,14vw,5.5rem);line-height:1.05}
 @keyframes ositosRespiran{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.012)}}
 
 /* Fotografías y frases: tamaño controlado en móvil y escritorio */
-.foto{width:auto;height:auto;max-width:92vw;max-height:48dvh;flex:0 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;background:transparent;padding:0;overflow:visible;box-shadow:none;}
+.foto{width:auto;height:auto;max-width:92vw;max-height:48dvh;flex:0 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#fff9,#ffffff12);padding:5px;border:1px solid #f6b5d088;border-radius:7px;overflow:hidden;box-shadow:0 5px 18px #0007,0 0 10px #f6b5d01c;}
 .foto img{display:block;width:auto;height:auto;max-width:92vw;max-height:48dvh;object-fit:contain;min-height:0;}
 .msg{font-style:italic;font-size:clamp(1.15rem,4.5vw,1.45rem);line-height:1.35;max-width:440px;max-height:22vh;overflow:auto;padding:10px 18px;border-top:1px solid var(--fucsia);border-bottom:1px solid #e52d8344;background:linear-gradient(135deg,#09070cce,#650d2b8c);backdrop-filter:blur(10px);box-shadow:0 12px 34px #0005;}
 .msg.familiar{font-size:clamp(.9rem,3.5vw,1.08rem);line-height:1.2;max-height:none;overflow:visible;padding:7px 14px;max-width:460px;}
@@ -237,6 +237,21 @@ function fondo(){
   m.opacity=NOCHES.has(pos)?1:0;
  }).catch(()=>{m.opacity=0});
 }
+let indiceVisible=0,entradaVisible=performance.now(),bloqueoDeslizamiento=false;
+pista.addEventListener('scroll',()=>{
+ if(bloqueoDeslizamiento)return;
+ const destino=Math.round(pista.scrollLeft/pista.clientWidth);
+ if(destino===indiceVisible)return;
+ const transcurrido=performance.now()-entradaVisible;
+ if(transcurrido<3000){
+  bloqueoDeslizamiento=true;
+  pista.scrollTo({left:indiceVisible*pista.clientWidth,behavior:'smooth'});
+  setTimeout(()=>{bloqueoDeslizamiento=false},420);
+  return;
+ }
+ indiceVisible=destino;
+ entradaVisible=performance.now();
+},{passive:true});
 pista.onscroll=fondo;
 const c=$('cielo'),x=c.getContext('2d');
 function medir(){c.width=innerWidth;c.height=innerHeight;actual=-1;fondo()}
