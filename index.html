@@ -113,7 +113,7 @@ const LUGARES=`Aurora Eiffel_Tower Matterhorn Cocora_Valley 1798682668677.jpg 17
 const mini=(id,w)=>/\.(jpg|jpeg|png|webp)$/i.test(id)?'./'+encodeURIComponent(id):'https://drive.google.com/thumbnail?id='+id+'&sz=w'+w;
 function nueva(h){const s=document.createElement('section');s.innerHTML=h;pista.appendChild(s);return s}
 FOTOS.forEach((id,n)=>{
-  const s=nueva('<div class="foto"'+estilo+'><img alt="Recuerdo '+(n+1)+'" loading="lazy" referrerpolicy="no-referrer" src="'+mini(id,1600)+'"></div><p class="msg">'+FRASES[n]+'</p>'+(n===0?'<div id="swipeHint" aria-label="Desliza el dedo hacia la izquierda para continuar"><span class="flecha" aria-hidden="true">←</span><span>Desliza hacia la izquierda</span><span>para descubrir tus recuerdos</span></div>':''));
+  const s=nueva('<div class="foto"><img alt="Recuerdo '+(n+1)+'" loading="lazy" referrerpolicy="no-referrer" src="'+mini(id,1600)+'"></div><p class="msg">'+FRASES[n]+'</p>'+(n===0?'<div id="swipeHint" aria-label="Desliza el dedo hacia la izquierda para continuar"><span class="flecha" aria-hidden="true">←</span><span>Desliza hacia la izquierda</span><span>para descubrir tus recuerdos</span></div>':''));
  s.querySelector('img').onerror=e=>e.target.parentNode.textContent='';
 });
 const gal=nueva('<h2>Nuestros momentos</h2><p>Hay recuerdos que merecen volver a vivirse.</p><div class="rejilla"></div>');gal.id='galeria';
