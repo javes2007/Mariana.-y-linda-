@@ -242,8 +242,12 @@ pista.addEventListener('scroll',()=>{
  if(bloqueoDeslizamiento)return;
  const destino=Math.round(pista.scrollLeft/pista.clientWidth);
  if(destino===indiceVisible)return;
+ const retrocede=destino<indiceVisible;
  const transcurrido=performance.now()-entradaVisible;
- if(transcurrido<3000){
+ const seccionDestino=pista.children[destino];
+ const imagenDestino=seccionDestino?.querySelector('.foto img');
+ const imagenLista=!imagenDestino||(imagenDestino.complete&&imagenDestino.naturalWidth>0);
+ if(!retrocede&&(transcurrido<3000||!imagenLista)){
   bloqueoDeslizamiento=true;
   pista.scrollTo({left:indiceVisible*pista.clientWidth,behavior:'smooth'});
   setTimeout(()=>{bloqueoDeslizamiento=false},420);
