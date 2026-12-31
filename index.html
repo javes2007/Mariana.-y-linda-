@@ -50,8 +50,8 @@ h1{font-size:clamp(3rem,14vw,5.5rem);line-height:1.05}
 @keyframes ositosRespiran{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.012)}}
 
 /* Fotografías y frases: tamaño controlado en móvil y escritorio */
-.foto{width:auto;height:auto;max-width:92vw;max-height:48dvh;flex:0 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;background:transparent;padding:0;overflow:visible;box-shadow:none;}
-.foto img{display:block;width:auto;height:auto;max-width:92vw;max-height:48dvh;object-fit:contain;min-height:0;}
+.foto{width:min(92vw,520px);height:48dvh;max-height:48dvh;flex:0 1 auto;min-height:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background-color:#09070c;background-size:cover;background-position:center;border:1px solid #f6b5d088;border-radius:14px;padding:12px;overflow:hidden;box-shadow:0 18px 42px #0009;}
+.foto img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;min-height:0;border-radius:7px;box-shadow:0 8px 24px #0009;}
 .msg{font-style:italic;font-size:clamp(1.15rem,4.5vw,1.45rem);line-height:1.35;max-width:440px;max-height:22vh;overflow:auto;padding:10px 18px;border-top:1px solid var(--fucsia);border-bottom:1px solid #e52d8344;background:linear-gradient(135deg,#09070cce,#650d2b8c);backdrop-filter:blur(10px);box-shadow:0 12px 34px #0005;}
 @media(max-height:700px){.foto,.foto img{max-height:43dvh}.msg{max-height:19vh;padding:7px 14px}}
 
@@ -113,7 +113,9 @@ const LUGARES=`Aurora Eiffel_Tower Matterhorn Cocora_Valley Iceberg Colosseum Mo
 const mini=(id,w)=>/\.(jpg|jpeg|png|webp)$/i.test(id)?'./'+encodeURIComponent(id):'https://drive.google.com/thumbnail?id='+id+'&sz=w'+w;
 function nueva(h){const s=document.createElement('section');s.innerHTML=h;pista.appendChild(s);return s}
 FOTOS.forEach((id,n)=>{
- const s=nueva('<div class="foto"><img alt="Recuerdo '+(n+1)+'" loading="lazy" referrerpolicy="no-referrer" src="'+mini(id,1600)+'"></div><p class="msg">'+FRASES[n]+'</p>'+(n===0?'<div id="swipeHint" aria-label="Desliza el dedo hacia la izquierda para continuar"><span class="flecha" aria-hidden="true">←</span><span>Desliza hacia la izquierda</span><span>para descubrir tus recuerdos</span></div>':''));
+  const fondo=n===4?"1798682668677.jpg":n===5?"1798682670496.jpg":"";
+  const estilo=fondo?' style="background-image:linear-gradient(#09070c55,#09070c55),url(\'./'+encodeURIComponent(fondo)+'\')"':'';
+  const s=nueva('<div class="foto"'+estilo+'><img alt="Recuerdo '+(n+1)+'" loading="lazy" referrerpolicy="no-referrer" src="'+mini(id,1600)+'"></div><p class="msg">'+FRASES[n]+'</p>'+(n===0?'<div id="swipeHint" aria-label="Desliza el dedo hacia la izquierda para continuar"><span class="flecha" aria-hidden="true">←</span><span>Desliza hacia la izquierda</span><span>para descubrir tus recuerdos</span></div>':''));
  s.querySelector('img').onerror=e=>e.target.parentNode.textContent='';
 });
 const gal=nueva('<h2>Nuestros momentos</h2><p>Hay recuerdos que merecen volver a vivirse.</p><div class="rejilla"></div>');gal.id='galeria';
