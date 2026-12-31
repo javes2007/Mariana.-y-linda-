@@ -44,12 +44,10 @@ h1{font-size:clamp(3rem,14vw,5.5rem);line-height:1.05}
 .boton-portada:hover b{transform:translateX(5px)}
 .portada-pie{color:#e9dce4a8;font-size:.75rem;font-style:italic;letter-spacing:.08em}
 
-/* Ositos originales juntos, con fondo transparente */
+/* Ositos juntos con fondo transparente */
 .ositos-escena{position:absolute;z-index:1;left:50%;bottom:8px;transform:translateX(-50%);width:min(92vw,350px);height:clamp(105px,20vh,145px);pointer-events:none;display:flex;align-items:flex-end;justify-content:center;}
-.ositos-juntos{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 12px #0008);animation=ositosRespiran 3.2s ease-in-out infinite;}
+.ositos-juntos{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 12px #0008);animation:ositosRespiran 3.2s ease-in-out infinite;}
 @keyframes ositosRespiran{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.012)}}
-@media(max-height:700px){.ositos-escena{height:96px;bottom:3px}.portada{padding-bottom:145px}}
-@media(prefers-reduced-motion:reduce){.ositos-juntos{animation:none!important}}
 </style>
 </head>
 <body>
@@ -67,7 +65,7 @@ h1{font-size:clamp(3rem,14vw,5.5rem);line-height:1.05}
  <button id="abrir" class="boton-portada"><span>Descubrir nuestros recuerdos</span><b>→</b></button>
  <p class="portada-pie">Hecho con cariño, para ti.</p>
  <div class="ositos-escena" aria-label="Los dos ositos juntos con sus flores">
-   <img class="ositos-juntos" src="https://cdn.creativeclaw.co/u/86386964/images/d31f7209-78b8-4326-9642-cc0499c3741e.png" alt="Osito azul con flores junto a la osita rosa">
+   <img class="ositos-juntos" src="https://cdn.creativeclaw.co/u/86386964/images/d31f7209-78b8-4326-9642-cc0499c3741e.png" alt="Los dos ositos juntos con flores">
   </div>
 </section></main>
 
