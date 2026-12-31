@@ -50,8 +50,8 @@ h1{font-size:clamp(3rem,14vw,5.5rem);line-height:1.05}
 @keyframes ositosRespiran{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.012)}}
 
 /* Fotografías y frases: tamaño controlado en móvil y escritorio */
-.foto{width:min(92vw,520px);height:48dvh;max-height:48dvh;flex:0 1 auto;min-height:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background-color:#09070c;background-size:cover;background-position:center;border:1px solid #f6b5d088;border-radius:14px;padding:12px;overflow:hidden;box-shadow:0 18px 42px #0009;}
-.foto img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;min-height:0;border-radius:7px;box-shadow:0 8px 24px #0009;}
+.foto{width:auto;height:auto;max-width:92vw;max-height:48dvh;flex:0 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;background:transparent;padding:0;overflow:visible;box-shadow:none;}
+.foto img{display:block;width:auto;height:auto;max-width:92vw;max-height:48dvh;object-fit:contain;min-height:0;}
 .msg{font-style:italic;font-size:clamp(1.15rem,4.5vw,1.45rem);line-height:1.35;max-width:440px;max-height:22vh;overflow:auto;padding:10px 18px;border-top:1px solid var(--fucsia);border-bottom:1px solid #e52d8344;background:linear-gradient(135deg,#09070cce,#650d2b8c);backdrop-filter:blur(10px);box-shadow:0 12px 34px #0005;}
 @media(max-height:700px){.foto,.foto img{max-height:43dvh}.msg{max-height:19vh;padding:7px 14px}}
 
@@ -109,12 +109,10 @@ const $=id=>document.getElementById(id),pista=$('pista');
 const FOTOS=`1o4QUqb5OACJUATMpm3u2ZoEUsF82pWoV 1MsJgdID_uLGWIOUmeLeN6PEFp2GW2UrM 1195O5qvoSZhrYRtciLu3Qz3GiDNIcJh3 1KbrSSBYFkgjnA8jq7_Z2lhoxFRpsq9t_ 1_e1vqjFgL-prbJv0m7fCv38R37nkDora 1yAWVLz8Ykw3ENf9_JU1OLxVKyIYCBKKq 1CayxzpHjaOpaQjnczIVugOkpAN8eoubd 1LQI3Pim6mTncJUowzUdQBo_P-CC1z8UF 1jOEuDCOE635-urt9oPsDz19dxXVbcAvd IMG_20261230_172312_297.jpg 1GonIkxRX5B4WpbVPBIr3ZB4-rA84y6Vf 1c_gyvms4LbqrBzFp3O9FpY3gE_y4SXIm 1bQoNph3XtHfpNruOlpITY1fAPkcFRlCW 1UX5io7JAdwq5Zs9Caw6Qi_Z3ORCpuMIW 1fDM-vTD-gyc4ZC9J31V1jGuNpQquczjJ IMG_20261230_172206_411.jpg IMG_20261230_172212_649.jpg 1Xl61qRtUAuUIj0KoiWboJyXnCJoExuIb 1B1HPO0QonlNFmVLNkz40cP6jpmpdbWdn`.split(' ');
 const VIDEOS=["received_1369703567070860.mp4","1668391653909.mp4","MOV_17367104938718731.mp4","Screenrecorder-2024-08-22-17-27-48-84.mp4","VID-20241001-WA0000.mp4","VID_20250714_125531_299.mp4","VID_20251008_192653_017.mp4","VID_20251027_114247_295.mp4","VID_20251027_183158_405.mp4","VID_20251030_124601_415.mp4","Video de WhatsApp 2024-08-21 a las 13.05.55_00a5df50.mp4","lv_7685559632604990728_20261230190012.mp4"];
 const FRASES=`Compartir ese momento con tu familia, estando yo también ahí, es un recuerdo que guardo con mucho cariño. Me gusta sentir que puedo formar parte de esos instantes importantes para ti.|Te amo. Así, sencillo y de verdad.|Me gusta tu forma de ser, hasta en los detalles que tú no notas.|Contigo un rato cualquiera se vuelve un recuerdo.|Yo buscaba la oportunidad de verte, y cada una valió la pena.|Recuerdo salir a trotar de madrugada y después acompañarte unos minutos. Para mí valían muchísimo.|Entre canciones, comida y conversaciones te fuiste haciendo muy especial.|Te amo, también en los días callados.|Conocerte ha sido algo muy bonito en mi vida.|Me encanta verte así, siendo tú. Hay algo en tu forma de estar en el mundo que me despierta ternura y hace que quiera seguir conociéndote.|Soy de fijarme en los detalles, y los tuyos se me quedan.|Me encanta esa complicidad que no hace falta explicar.|Admiro tu esencia, esa manera tan tuya de ser.|Los ratos con amigos son buenos; si estás tú, son mejores.|Cuando pienso en algo bonito, apareces tú.|Te amo. Me hace feliz poder decírtelo.|Me gusta que hasta con un gesto sencillo podamos guardar algo que se siente tan nuestro. A tu lado, los detalles pequeños también hablan de lo que siento.|Ese día me recuerda lo bonito que es compartir momentos contigo. No necesito que todo sea perfecto; me basta con tenerte cerca y vivirlo a tu lado.|Hay algo en estar a tu lado que hace que todo se sienta distinto. Si pudiera volver a ese instante, elegiría quedarme un poquito más, disfrutando de tenerte cerca.`.split('|');
-const LUGARES=`Aurora Eiffel_Tower Matterhorn Cocora_Valley Iceberg Colosseum Mont_Blanc Christ_the_Redeemer_(statue) Winter Mont-Saint-Michel Polar_bear Grand_Canyon Snow Grand_Canal_(Venice) Taiga Yosemite_National_Park`.split(' ');
+const LUGARES=`Aurora Eiffel_Tower Matterhorn Cocora_Valley 1798682668677.jpg 1798682670496.jpg Mont_Blanc Christ_the_Redeemer_(statue) Winter Mont-Saint-Michel Polar_bear Grand_Canyon Snow Grand_Canal_(Venice) Taiga Yosemite_National_Park`.split(' ');
 const mini=(id,w)=>/\.(jpg|jpeg|png|webp)$/i.test(id)?'./'+encodeURIComponent(id):'https://drive.google.com/thumbnail?id='+id+'&sz=w'+w;
 function nueva(h){const s=document.createElement('section');s.innerHTML=h;pista.appendChild(s);return s}
 FOTOS.forEach((id,n)=>{
-  const fondo=n===4?"1798682668677.jpg":n===5?"1798682670496.jpg":"";
-  const estilo=fondo?' style="background-image:linear-gradient(#09070c55,#09070c55),url(\'./'+encodeURIComponent(fondo)+'\')"':'';
   const s=nueva('<div class="foto"'+estilo+'><img alt="Recuerdo '+(n+1)+'" loading="lazy" referrerpolicy="no-referrer" src="'+mini(id,1600)+'"></div><p class="msg">'+FRASES[n]+'</p>'+(n===0?'<div id="swipeHint" aria-label="Desliza el dedo hacia la izquierda para continuar"><span class="flecha" aria-hidden="true">←</span><span>Desliza hacia la izquierda</span><span>para descubrir tus recuerdos</span></div>':''));
  s.querySelector('img').onerror=e=>e.target.parentNode.textContent='';
 });
@@ -156,7 +154,7 @@ document.addEventListener('touchstart',desbloquearAudio,{once:true,passive:true}
 const ir=d=>pista.scrollBy({left:d*pista.clientWidth,behavior:'smooth'});
 $('abrir').onclick=()=>{sonar();ir(1)};
 const memo={};
-function wiki(t){return memo[t]=memo[t]||fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t)).then(r=>r.json()).then(d=>new Promise(ok=>{
+function wiki(t){if(/\.(jpg|jpeg|png|webp)$/i.test(t))return Promise.resolve('./'+encodeURIComponent(t));return memo[t]=memo[t]||fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t)).then(r=>r.json()).then(d=>new Promise(ok=>{
  const chica=d.thumbnail.source,grande=chica.replace(/\/\d+px-/,'/1280px-'),i=new Image();
  i.onload=()=>ok(grande);i.onerror=()=>ok(chica);i.src=grande;
 }))}
