@@ -62,7 +62,7 @@ textarea{width:min(100%,420px);flex:none;height:84px;border-radius:12px;border:1
 <div class="capa"></div><div class="capa"></div><div id="velo"></div>
 <div id="marco"><img id="luna" alt="" hidden></div>
 <canvas id="cielo"></canvas>
-<main id="pista"><section><small>31 DE DICIEMBRE DE 2026</small><h1>Para ti, Linda</h1><p class="msg">Una noche fría, un poco de nieve y algunos recuerdos que guardo con cariño.</p><button id="abrir">Abrir mi regalo</button><div id="swipeHint" aria-label="Desliza el dedo hacia la izquierda para continuar"><span class="flecha" aria-hidden="true">←</span><span>Desliza hacia la izquierda</span><span>para descubrir tus recuerdos</span></div></section></main>
+<main id="pista"><section><small>31 DE DICIEMBRE DE 2026</small><h1>Para ti, Linda</h1><p class="msg">Una noche fría, un poco de nieve y algunos recuerdos que guardo con cariño.</p><button id="abrir">Abrir mi regalo</button></section></main>
 <div id="son"><button id="play">Reproducir</button><input id="vol" type="range" min="0" max="1" step=".05" value=".8" aria-label="Volumen"><span id="estado">En pausa</span></div>
 <audio id="audio" loop preload="auto"></audio>
 <dialog id="visor"><div id="caja"></div><p id="cual"></p><div class="fila"><button id="vant">Anterior</button><button id="cerrar">Cerrar</button><button id="vsig">Siguiente</button><button id="ampliar">Ampliar</button></div></dialog>
@@ -75,7 +75,7 @@ const LUGARES=`Aurora Eiffel_Tower Matterhorn Cocora_Valley Iceberg Colosseum Mo
 const mini=(id,w)=>'https://drive.google.com/thumbnail?id='+id+'&sz=w'+w;
 function nueva(h){const s=document.createElement('section');s.innerHTML=h;pista.appendChild(s);return s}
 FOTOS.forEach((id,n)=>{
- const s=nueva('<div class="foto"><img alt="Recuerdo '+(n+1)+'" loading="lazy" referrerpolicy="no-referrer" src="'+mini(id,1600)+'"></div><p class="msg">'+FRASES[n]+'</p>');
+ const s=nueva('<div class="foto"><img alt="Recuerdo '+(n+1)+'" loading="lazy" referrerpolicy="no-referrer" src="'+mini(id,1600)+'"></div><p class="msg">'+FRASES[n]+'</p>'+(n===1?'<div id="swipeHint" aria-label="Desliza el dedo hacia la izquierda para continuar"><span class="flecha" aria-hidden="true">←</span><span>Desliza hacia la izquierda</span><span>para descubrir tus recuerdos</span></div>':''));
  s.querySelector('img').onerror=e=>e.target.parentNode.textContent='';
 });
 const gal=nueva('<h2>Nuestros momentos</h2><p>Hay recuerdos que merecen volver a vivirse.</p><div class="rejilla"></div>');gal.id='galeria';
