@@ -88,16 +88,14 @@ let v=0;
 function ver(n){
  v=(n+VIDEOS.length)%VIDEOS.length;const id=VIDEOS[v],caja=$('caja');
  caja.innerHTML='';$('cual').textContent='Momento '+(v+1)+' de '+VIDEOS.length;
- const el=document.createElement('video');
- el.muted=el.defaultMuted=el.autoplay=el.controls=el.playsInline=true;el.poster=mini(id,800);
- el.onvolumechange=()=>{if(!el.muted)el.muted=true};
- el.onerror=()=>{
-  caja.innerHTML='<img alt="" referrerpolicy="no-referrer" src="'+mini(id,800)+'">';
-  $('cual').innerHTML='Este video no cargó aquí. <button>Abrir en visor de Drive</button>';
-  $('cual').querySelector('button').onclick=()=>{caja.innerHTML='<iframe allow="fullscreen" src="https://drive.google.com/file/d/'+id+'/preview"></iframe>';$('cual').textContent='Este visor tiene su propio sonido.'};
- };
- el.src='https://drive.usercontent.google.com/download?export=download&id='+id;
- caja.appendChild(el);if(!$('visor').open)$('visor').showModal();
+ const el=document.createElement('iframe');
+ el.title='Video '+(v+1);
+ el.allow='autoplay; fullscreen; picture-in-picture';
+ el.allowFullscreen=true;
+ el.referrerPolicy='strict-origin-when-cross-origin';
+ el.src='https://drive.google.com/file/d/'+id+'/preview?usp=drivesdk';
+ caja.appendChild(el);
+ if(!$('visor').open)$('visor').showModal();
 }
 $('vant').onclick=()=>ver(v-1);$('vsig').onclick=()=>ver(v+1);$('cerrar').onclick=()=>$('visor').close();
 $('visor').onclose=()=>$('caja').innerHTML='';
