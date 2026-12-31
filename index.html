@@ -119,7 +119,7 @@ FOTOS.forEach((id,n)=>{
 const gal=nueva('<h2>Nuestros momentos</h2><p>Hay recuerdos que merecen volver a vivirse.</p><div class="rejilla"></div>');gal.id='galeria';
 VIDEOS.forEach((id,n)=>{
  const b=document.createElement('button');b.className='mini';b.setAttribute('aria-label','Ver video '+(n+1));
- b.innerHTML=(/\\.mp4$/i.test(id)?'<video muted playsinline preload="metadata" src="./'+encodeURIComponent(id)+'"></video>':'<img loading="lazy" alt="" referrerpolicy="no-referrer" src="'+mini(id,600)+'">')+'<span>▶ '+(n+1)+'</span>';
+ b.innerHTML=(/\.mp4$/i.test(id)?'<video muted playsinline preload="metadata" src="./'+encodeURIComponent(id)+'"></video>':'<img loading="lazy" alt="" referrerpolicy="no-referrer" src="'+mini(id,600)+'">')+'<span>▶ '+(n+1)+'</span>';
  const thumb=b.querySelector('img,video');if(thumb)thumb.onerror=()=>thumb.remove();
  b.onclick=()=>ver(n);gal.querySelector('.rejilla').appendChild(b);
 });
@@ -129,7 +129,7 @@ let v=0;
 function ver(n){
  v=(n+VIDEOS.length)%VIDEOS.length;const id=VIDEOS[v],caja=$('caja');
  caja.innerHTML='';$('cual').textContent='Momento '+(v+1)+' de '+VIDEOS.length;
- if(/\\.mp4$/i.test(id)){
+ if(/\.mp4$/i.test(id)){
   const el=document.createElement('video');el.src='./'+encodeURIComponent(id);el.controls=true;el.autoplay=true;el.muted=true;el.playsInline=true;el.preload='auto';el.style.width='100%';el.style.height='100%';el.style.objectFit='contain';caja.appendChild(el);
  }else{
   const el=document.createElement('iframe');el.title='Video '+(v+1);el.allow='autoplay; fullscreen; picture-in-picture';el.allowFullscreen=true;el.referrerPolicy='strict-origin-when-cross-origin';el.src='https://drive.google.com/file/d/'+id+'/preview?usp=drivesdk';caja.appendChild(el);
