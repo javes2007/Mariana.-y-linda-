@@ -246,11 +246,10 @@ function comprobarCambioFoto(){
  if(destino===indiceVisible)return;
  const retrocede=destino<indiceVisible;
  const yaVisitada=fotosVisitadas.has(destino);
- const transcurrido=performance.now()-entradaVisible;
  const seccionDestino=pista.children[destino];
  const imagenDestino=seccionDestino?.querySelector('.foto img');
  const imagenLista=!imagenDestino||(imagenDestino.complete&&imagenDestino.naturalWidth>0);
- if(!retrocede&&(!yaVisitada&&transcurrido<1000||!imagenLista)){
+ if(!retrocede&&((esperaHasta>0&&performance.now()<esperaHasta)||!imagenLista)){
   bloqueoDeslizamiento=true;
   pista.scrollTo({left:indiceVisible*pista.clientWidth,behavior:'smooth'});
   setTimeout(()=>{bloqueoDeslizamiento=false},550);
