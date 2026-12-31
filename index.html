@@ -66,6 +66,7 @@ h1{font-size:clamp(3rem,14vw,5.5rem);line-height:1.05}
 .final #resp{min-height:82px;max-height:18vh}
 .final-boton{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 19px;border-color:#f6b5d0;background:linear-gradient(110deg,#8b1741f2,#350b22f2);box-shadow:0 8px 28px #0008}
 .final-boton span{color:var(--rosa);font-size:1.2rem}
+.estado-envio{max-width:390px;color:#f6dce8;font-size:.85rem;line-height:1.4;min-height:1.4em}
 .final-firma{max-width:360px;color:#f6b5d0;font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic}
 /* Galería de videos */
 #galeria{justify-content:flex-start;padding:clamp(70px,10vh,100px) 18px 34px;gap:14px}
@@ -136,9 +137,23 @@ VIDEOS.forEach((id,n)=>{
  const thumb=b.querySelector('img,video');if(thumb)thumb.onerror=()=>thumb.remove();
  b.onclick=()=>ver(n);gal.querySelector('.rejilla').appendChild(b);
 });
-const final=nueva('<div class="final-sello">✦ UN ÚLTIMO DESEO ✦</div><h2 class="final-titulo">Antes de que llegue el 2027, dime algo…</h2><p class="final-intro">Si pudiéramos escaparnos juntos a uno de estos lugares, lejos de todo y bajo la Luna, ¿cuál elegirías?</p><p class="final-pregunta">Y si estuviéramos allí, ¿qué te gustaría que te dijera justo antes de recibir el año nuevo?</p><div class="final-cierre">Me gustaría saber qué imaginaste. Cuando termines de ver mi regalo, escríbeme y cuéntame tu respuesta. ❤️</div><textarea id="resp" aria-label="Escribe tu respuesta" placeholder="Yo elegiría… y me gustaría que…"></textarea><button id="enviar" class="final-boton">Contarme tu respuesta por WhatsApp <span>→</span></button><small class="final-firma">Feliz Año Nuevo, Linda. Que el 2027 nos regale momentos bonitos. ✨</small>');
+const final=nueva('<div class="final-sello">✦ UN ÚLTIMO DESEO ✦</div><h2 class="final-titulo">Antes de que llegue el 2027, dime algo…</h2><p class="final-intro">Si pudiéramos escaparnos juntos a uno de estos lugares, lejos de todo y bajo la Luna, ¿cuál elegirías?</p><p class="final-pregunta">Y si estuviéramos allí, ¿qué te gustaría que te dijera justo antes de recibir el año nuevo?</p><div class="final-cierre">Me gustaría saber qué imaginaste. Cuando termines de ver mi regalo, escríbeme y cuéntame tu respuesta. ❤️</div><textarea id="resp" aria-label="Escribe tu respuesta" placeholder="Yo elegiría… y me gustaría que…"></textarea><button id="enviar" class="final-boton">Enviar mi respuesta por Instagram <span>→</span></button><p id="estado-envio" class="estado-envio" aria-live="polite"></p><small class="final-firma">Feliz Año Nuevo, Linda. Que el 2027 nos regale momentos bonitos. ✨</small>');
 final.classList.add('final');
-$('enviar').onclick=()=>open('https://wa.me/?text='+encodeURIComponent($('resp').value));
+$('enviar').onclick=()=>{
+ const respuesta=$('resp').value.trim();
+ if(!respuesta){$('estado-envio').textContent='Primero escribe tu respuesta ❤️';return}
+ const mensaje='Linda respondió a tu página ❤️\\n\\nSu respuesta: '+respuesta;
+ window.open('https://ig.me/m/avith0217','_blank');
+ const copiar=texto=>{
+  const t=document.createElement('textarea');t.value=texto;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();return ok;
+ };
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(mensaje).then(()=>$('estado-envio').textContent='Tu respuesta está copiada. Pégala en el chat de Instagram y pulsa enviar. ❤️').catch(()=>{$('estado-envio').textContent=copiar(mensaje)?'Tu respuesta está copiada. Pégala en el chat de Instagram y pulsa enviar. ❤️':'No se pudo copiar automáticamente. Mantén pulsado el mensaje para copiarlo: '+mensaje});
+ }else{
+  $('estado-envio').textContent=copiar(mensaje)?'Tu respuesta está copiada. Pégala en el chat de Instagram y pulsa enviar. ❤️':'Copia este mensaje y envíalo por Instagram: '+mensaje;
+ }
+};
 let v=0;
 function ver(n){
  v=(n+VIDEOS.length)%VIDEOS.length;const id=VIDEOS[v],caja=$('caja');
