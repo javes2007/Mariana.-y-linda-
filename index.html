@@ -111,6 +111,12 @@ audio.onplaying=()=>{$('play').textContent='Pausar';$('estado').textContent='Son
 audio.onpause=()=>{$('play').textContent='Reproducir';$('estado').textContent='En pausa'};
 $('play').onclick=()=>{if(audio.paused)sonar();else{quiere=false;audio.pause()}};
 $('vol').oninput=e=>audio.volume=e.target.value;audio.volume=.8;
+audio.autoplay=true;
+sonar();
+const desbloquearAudio=()=>{if(audio.paused)sonar()};
+document.addEventListener('pointerdown',desbloquearAudio,{once:true});
+document.addEventListener('keydown',desbloquearAudio,{once:true});
+document.addEventListener('touchstart',desbloquearAudio,{once:true,passive:true});
 const ir=d=>pista.scrollBy({left:d*pista.clientWidth,behavior:'smooth'});
 $('abrir').onclick=()=>{sonar();ir(1)};
 const memo={};
